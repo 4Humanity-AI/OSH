@@ -1,0 +1,292 @@
+OSH (Open Science for Humanity) — OSH Omics Suite
+Proprietary Research and Evaluation Software License
+Copyright (C) 2025-2026 4Humanity.ai ("Licensor"). All rights reserved.
+
+This License governs the proprietary binary components of the OSH Omics Suite
+distributed by 4Humanity.ai — specifically OSH-Vault and OSH-WGS, their
+encrypted runtime modules (.oshpak), launcher wrappers, and accompanying
+documentation ("Software"). Third-party open-source components and public
+reference datasets remain subject to their own licenses, documented in
+THIRD_PARTY_NOTICES.md and third_party_licenses/.
+
+Source code is not released under this License. Academic research, student,
+and non-production independent evaluation licenses are available free of charge
+upon approval via osh@4humanity.ai. Commercial, enterprise, and OEM uses
+require a separate written agreement. Clinical and diagnostic use is excluded
+across all tiers in this release.
+
+TERMS AND CONDITIONS FOR USE
+
+1. Definitions.
+
+"License" means the terms and conditions set forth in Sections 1 through 12.
+
+"Legal Entity" means the organization or individual exercising permissions
+granted by this License. Affiliates are excluded unless expressly named in the
+written license authorization.
+
+"You" (or "Your") means the individual or Legal Entity exercising permissions
+granted by this License.
+
+"Software" means all proprietary OSH-Vault and OSH-WGS executables, encrypted
+.oshpak runtime modules, model assets, launcher wrappers, and documentation
+provided in this repository or accompanying release archives, excluding
+third-party open-source utilities and public datasets identified in
+THIRD_PARTY_NOTICES.md.
+
+"University" or "Non-Profit Research Institution" means a Legal Entity that
+contributes to the scientific record by publishing peer-reviewed research and
+either grants recognized academic degrees or operates strictly as a registered
+non-profit research organization, and is not acting as or on behalf of a
+commercial diagnostic, clinical, pharmaceutical, biotech, or contract service
+provider.
+
+"Commercial Data" means data obtained, generated, processed, stored, or
+archived in connection with (i) the development, validation, or delivery of a
+commercial product or service; or (ii) any sequencing, bioinformatics, clinical,
+diagnostic, contract research, IT, cloud hosting, biobanking, or external data
+aggregation service for which direct or indirect payment is received (including
+service fees, diagnostic reimbursement, or commercial sponsorships). Data
+derived from Commercial Data is also Commercial Data.
+
+"Licensed Computers" means the physical machines, workstations, virtual
+machines, or private compute instances expressly covered by Your written
+authorization and License Key. Shared clusters and container environments are
+covered only to the extent described in Your authorization.
+
+"License Key" means an encrypted authorization file (such as osh-vault.lic or
+osh-wgs.lic) issued directly by Licensor via osh@4humanity.ai specifying the
+authorized product, tier, duration, machine binding, and/or usage quota. A
+License Key cannot narrow the rights granted in Sections 2(e) and 2(f).
+
+"Derivative Works" means any work based upon or derived from the Software,
+including re-packaged proprietary binaries, modified modules, extracted weights
+or algorithms, or wrappers designed to bypass licensing controls. Independently
+authored scripts that merely invoke documented CLI commands are NOT Derivative
+Works.
+
+2. Pre-Activation Exemptions and Grant of Limited License.
+
+Pre-Activation & Repository Rights (No License Key Required):
+Before receiving a License Key, You may view these terms, download and unpack
+authorized release archives, verify integrity manifests (MANIFEST.sha256), and
+run only the documented help, status, and fingerprint commands (--help, -h,
+--help-json, license-hwfp, hwfp, license-status, status) solely to inspect
+software metadata or request/verify authorization. You may review PRIVACY.md
+before deciding whether to transmit any machine fingerprint. No right to
+execute computational workloads arises solely from downloading a package.
+Standard platform rights applicable to public GitHub repository content —
+including viewing and in-platform forking under the GitHub Terms of Service
+(Section D.5) — are preserved.
+
+Licensed Computation (Valid License Key Required):
+Subject to strict compliance with this License and the scope specified in Your
+issued License Key, Licensor grants You a limited, non-exclusive,
+non-transferable, non-sublicensable, revocable license to execute the Software
+on Your Licensed Computers under one of the following tiers:
+
+   a. Non-Commercial Academic Research License: Free of charge upon written
+   approval and issuance of a License Key via osh@4humanity.ai, solely for
+   non-commercial academic research, teaching, or scientific benchmarking by a
+   laboratory or project within a University or Non-Profit Research Institution.
+   Use with Commercial Data, hospital diagnostic workflows, or paid external
+   services is prohibited.
+
+   b. Student License: Free of charge upon verification and issuance of a
+   License Key via osh@4humanity.ai for individuals currently enrolled in an
+   accredited degree program at a University, strictly for personal educational
+   and thesis studies. This license expires automatically upon graduation or
+   termination of enrollment. Use with Commercial Data is prohibited.
+
+   c. Independent Evaluation License: Free of charge upon written approval for
+   a limited duration and/or run quota, strictly for non-production technical
+   assessment of performance, accuracy, reproducibility, and compatibility.
+   Organizations — including for-profit entities — may apply solely for this
+   non-production assessment using authorized public benchmark or synthetic
+   datasets. This tier does not authorize paid services, product development,
+   processing Commercial Data, or production deployment.
+
+   g. Permanent Read-Only Archive Recovery (OSH-Vault): For any lawfully
+   issued, signature-verified OSH-Vault License Key (and provided the
+   installation is not sealed for tampering and hardware binding matches, where
+   applicable), the read-only recovery and verification commands `decompress`,
+   `stats`, and `scrub` remain permanently permitted — with zero quota
+   consumption — even after expiration or run-quota exhaustion. New archiving
+   and write/compute commands (`compress`, `transcode`, `index-ref`, `query`)
+   require an active, unexpired License Key with available quota.
+
+   d. Commercial, Enterprise, and OEM Licenses: NOT granted by this public
+   License. Any production use, processing of Commercial Data, external/SaaS
+   service delivery, multi-institution biobank deployment, or OEM bundling
+   requires a separate paid written agreement executed with 4Humanity.ai.
+   Contact osh@4humanity.ai for terms. Clinical and diagnostic use is
+   expressly NOT authorized under any tier of this release (see Section 7).
+
+   e. Independent Benchmarking and Publication Rights: You may independently
+   evaluate the Software and publicly disclose Your findings, benchmark
+   metrics, comparisons, redacted logs, discrepancies, limitations, and
+   criticisms — including negative or inconclusive results — WITHOUT prior
+   approval from Licensor. Please accurately identify the tested binary
+   version/SHA-256, hardware, inputs, parameters, and scoring methodology. Do
+   not disclose License Keys, confidential communications, personal identifiers,
+   restricted datasets, or proprietary binary components. You may publish and
+   share independently authored evaluation scripts that contain no Software and
+   do not circumvent controls. These rights survive expiration or termination
+   for results lawfully obtained during an authorized evaluation.
+
+   f. Permitted Security Auditing and Container Execution: You may run the
+   Software inside isolated or read-only containers (e.g., --network=none,
+   :ro mounts) and conduct passive operational auditing — including passive
+   network/syscall observation (e.g., strace -f -e trace=network), file I/O
+   auditing, and CPU/GPU/memory profiling — to verify offline behavior,
+   resource usage, and reproducibility, provided You do not attempt to extract
+   proprietary algorithms, weights, or cryptographic keys or bypass licensing
+   controls.
+
+3. Restrictions and Prohibitions.
+
+Except as expressly permitted by Sections 2, 2(e), and 2(f) or mandatory
+non-waivable law, You shall NOT:
+
+   a. Use the Software for any commercial purpose or to process Commercial Data
+   under an Academic Research, Student, or Independent Evaluation License (the
+   narrow non-production assessment under Section 2(c) is permitted for
+   approved applicants regardless of corporate status);
+
+   b. Reverse engineer, decompile, disassemble, decrypt, unpack, dump memory
+   to extract secrets, or attempt to discover source code, underlying
+   algorithms, model weights, encrypted .oshpak payloads, or cryptographic
+   keys of the Software. Ordinary archive extraction and passive auditing
+   expressly permitted under Section 2(f) do NOT violate this clause;
+
+   c. Circumvent, tamper with, modify, patch, disable, spoof hardware
+   identifiers for, roll back system clocks for, or reset usage counters of any
+   licensing, authorization, integrity, or anti-tamper mechanism;
+
+   d. Modify, adapt, translate, create Derivative Works of proprietary
+   components, or incorporate proprietary components into another software
+   package, container image, workflow platform, or hosted service. As stated
+   in Section 1, independently authored scripts that merely invoke documented
+   CLI commands are NOT Derivative Works;
+
+   e. Sell, rent, lease, sublicense, publish, upload, share, lend, or transfer
+   any License Key (.lic) to any third party, or expose the Software as a
+   hosted API, web portal, SaaS, or managed pipeline for third parties;
+
+   f. Redistribute the Software binaries outside authorized organization
+   deployments or alter integrity manifests without prior written permission from
+   Licensor (in-platform GitHub viewing and forking rights under Section 2
+   remain unaffected);
+
+   g. Remove, alter, or obscure any copyright, trademark, or licensing notice
+   included with the Software.
+
+4. License Issuance, Data Retention, Feedback, and Termination.
+
+   a. Issuance and Renewal: No License Keys are shipped in this repository.
+   Before submitting any machine fingerprint to osh@4humanity.ai, review
+   PRIVACY.md describing what is collected, hashed, retained, and how deletion
+   is requested. Do not email raw hardware inventories, private genomic data,
+   or License Keys. Renewal requires separate approval.
+
+   b. Data Retention Precaution: Maintain independent backups of original input
+   files throughout evaluation. While OSH-Vault v0.16.0 permanently allows
+   read-only archive recovery (`decompress`, `stats`, `scrub`) using a valid
+   signed (even expired or quota-exhausted) License Key under Section 2(g),
+   hardware-bound keys remain tied to the licensed machine, and tamper locks
+   require a signed recovery ticket. Always retain independent backups for
+   critical datasets.
+
+   c. Feedback: Any bug reports, benchmark notes, or technical suggestions
+   voluntarily shared with Licensor may be used to improve the Software without
+   obligation or compensation. No duty to submit results or waive attribution
+   is imposed.
+
+   d. Termination Upon Expiration: When Your License Key expires, reaches its
+   authorized quota, or Student eligibility ends, Your right to execute new
+   write/compute workloads terminates automatically until renewed. For
+   OSH-Vault, the permanent read-only archive recovery rights in Section 2(g)
+   (`decompress`, `stats`, `scrub`) and the pre-activation/status/fingerprint
+   commands in Section 2 remain available.
+
+   e. Termination for Breach: Any material breach of Sections 2 or 3 terminates
+   this License immediately upon notice. Upon termination, cease execution of
+   affected computational workloads and remove affected License Keys and
+   unauthorized copies of the Software. Sections 2(e) and 4(b) continue to
+   apply as stated.
+
+5. Remedies for Unauthorized Use.
+
+Any use outside the permissions in Section 2 or in violation of Section 3
+constitutes a material breach of this License and infringement of Licensor's
+rights. Licensor reserves all remedies available under applicable law,
+including injunctive relief and recovery of applicable damages and fees.
+
+6. Trademarks and Accurate Reference.
+
+You may use the names "4Humanity.ai", "OSH", "OSH-Vault", and "OSH-WGS" and
+exact version identifiers to accurately identify the tested Software, publish
+benchmarks, compare tools, and cite results. No right to imply endorsement or
+otherwise exploit Licensor's trademarks is granted.
+
+7. Research and Evaluation Use Only (No Clinical Approval).
+
+This release is strictly restricted to non-clinical research and evaluation. Do
+NOT use the Software to diagnose or treat patients, support medical decisions,
+or generate clinical reports. The Software has not been approved, cleared, or
+certified by the FDA, EMA, NMPA, or any other regulatory authority. Neither a
+free evaluation key nor a paid commercial software agreement confers clinical
+or regulatory authorization. You remain solely responsible for complying with
+all applicable data-privacy and genomic-governance laws (including GDPR, HIPAA,
+and local regulations).
+
+8. Compliance Verification.
+
+Upon reasonable written request by Licensor (no more than once per twelve (12)
+month period), You agree to confirm in writing that Your use of the Software
+complies with this License and the scope of Your issued License Key(s).
+
+9. Export Control and Sanctions.
+
+You agree to comply with all applicable export control, trade sanctions, and
+import laws and regulations in Your jurisdiction and the jurisdictions where You
+deploy the Software.
+
+10. Survival, Severability, and No Waiver.
+
+Sections 1, 2(e), 2(g), 3, 4(b), 5, 6, 7, 8, 9, 10, 11, and 12 survive expiration or
+termination. If any provision is held unenforceable, it shall be enforced to
+the maximum extent permissible and remaining provisions stay in full force.
+Delay or failure to enforce any right does not constitute a waiver.
+
+11. Disclaimer of Warranty.
+
+UNLESS REQUIRED BY APPLICABLE LAW OR EXPRESSLY AGREED IN WRITING, LICENSOR
+PROVIDES THE SOFTWARE ON AN "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OR
+CONDITIONS OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A
+PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE
+APPROPRIATENESS OF USING THE SOFTWARE AND ASSUME ALL RISKS ASSOCIATED WITH YOUR
+EXERCISE OF PERMISSIONS UNDER THIS LICENSE.
+
+12. Limitation of Liability.
+
+TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO
+LEGAL THEORY, WHETHER IN TORT (INCLUDING NEGLIGENCE), CONTRACT, STRICT LIABILITY,
+OR OTHER LEGAL OR EQUITABLE THEORY, SHALL LICENSOR BE LIABLE FOR ANY DIRECT,
+INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES ARISING OUT OF THIS
+LICENSE OR THE USE OR INABILITY TO USE THE SOFTWARE (INCLUDING LOSS OF DATA,
+FILE CORRUPTION, LOSS OF GOODWILL, WORK STOPPAGE, COMPUTER FAILURE, OR ANY
+OTHER COMMERCIAL OR RESEARCH DAMAGES), EVEN IF LICENSOR HAS BEEN ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGES. IN NO EVENT SHALL LICENSOR'S TOTAL AGGREGATE
+LIABILITY TO YOU EXCEED THE FEES PAID BY YOU TO LICENSOR FOR THE APPLICABLE
+LICENSE KEY DURING THE TWELVE (12) MONTHS PRECEDING THE CLAIM (OR USD $100.00
+IF THE LICENSE WAS PROVIDED FREE OF CHARGE).
+
+END OF TERMS AND CONDITIONS
+
+Licensing, renewals, independent-evaluation questions, or commercial inquiries:
+  Email:   osh@4humanity.ai
+  Portal:  https://4humanity.ai/OSH/
+
+OSH Evaluation License Version: 1.1 (2026-12)

@@ -1,0 +1,35 @@
+# Changelog
+
+All notable updates to the **4Humanity.ai OSH Omics Suite** binary distribution repository are recorded here.
+
+---
+
+## 2026-12 — Initial Public Evaluation Release
+
+### Distributed Packages
+
+- **`OSH-Vault v0.16.0`** (`Windows x86_64`, `Linux x86_64`, `Linux aarch64`, `macOS arm64` Apple Silicon M1–M5)
+  - Unified `v0.16.0` package and CLI identity with `4Humanity.ai` branding (`https://4humanity.ai/OSH/`, `osh@4humanity.ai`).
+  - Supports read-only container mounts (`:ro`) via `OSH_RUNTIME_DIR` with automatic writable fallback.
+  - Supports passive `strace -f -e trace=network` syscall auditing during offline evaluation.
+  - **Permanent archive recovery:** `decompress`, `stats`, and `scrub` remain permanently permitted with zero quota consumed using a valid signed `.lic`, even after expiration or run-quota exhaustion (see `LICENSE §2(g)`).
+  - Supports authorization server endpoint switching and multi-endpoint failover for online-managed licenses via newly issued `.lic` files or `--authority-url` / `OSH_AUTHORITY_URL`.
+  - Ships detached GPG signatures (`.asc`) for all `MANIFEST.sha256` files, release archives, and `SHA256SUMS.txt` (`FA5C BC32 8A51 9DDD 91A8 399A 21A4 F7CD 790E 8686`).
+- **`OSH-WGS v1.7.4`** (`Linux x86_64`, `Linux aarch64`, `macOS arm64` Apple Silicon M1–M5)
+  - Bundles protected CPU builds of `osh`, `osh-pan`, `osh-vault`, `osh-vcfeval`, `osh-prism-map`, `osh-prism-call-v41`, and `osh-prism-call-v26` (`glibc >= 2.34`).
+  - Supports read-only container mounts (`OSH_RUNTIME_DIR`), configurable temp directory (`OSH_TMPDIR`), and restricted container environments.
+  - Supports authorization server endpoint switching and multi-endpoint failover for online-managed licenses via `.lic` or `--authority-url` / `OSH_AUTHORITY_URL`.
+  - Ships complete verbatim upstream `SAMtools` (MIT/Expat) and `HTSlib` (MIT/Expat + Modified 3-Clause BSD for `cram/`) license files inside each Linux package.
+
+### Documentation & Licensing
+
+- Proprietary non-commercial evaluation `LICENSE` (v1.1) with explicit pre-activation/GitHub exemptions, **Independent Benchmarking & Publication Rights** (§2(e)), **Permitted Security Auditing & Container Execution** (§2(f)), **Permanent `OSH-Vault` Recovery** (§2(g)), and split clinical/diagnostic exclusion.
+- Aligned `README.md` benchmark table with the live **[Performance Atlas](https://4humanity.ai/OSH/)** (explicitly marking `6.017×` and `60.53 MB` as **reference-assisted**, `74.98 MB` as **reference-free**, and `99.7543%` as **chr20–22 blind holdout**).
+- Unified brand hierarchy: **4Humanity.ai** → **OSH (Open Science for Humanity)** → **OSH Omics Suite** (`OSH-Vault`, `OSH-WGS`).
+- Added `BENCHMARKS.md`, `PRIVACY.md`, `SECURITY.md`, and `CHANGELOG.md`.
+
+### Known Limitations
+
+- No `.lic` keys are bundled; request via `osh@4humanity.ai`.
+- This evaluation release ships **CPU backends only** (CUDA and Apple Metal packages are separate future releases).
+- Historical Atlas `OSH-Vault` highlights reflect `v0.16.1`, one minor revision ahead of distributed `v0.16.0`.

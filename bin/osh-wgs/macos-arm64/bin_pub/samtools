@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PKG_DIR="$(cd "${SELF_DIR}/.." && pwd)"
+export DYLD_LIBRARY_PATH="${PKG_DIR}/lib${DYLD_LIBRARY_PATH:+:${DYLD_LIBRARY_PATH}}"
+if [[ -x "${PKG_DIR}/lib/samtools.bin" ]]; then
+    exec "${PKG_DIR}/lib/samtools.bin" "$@"
+fi
+for cand in /opt/homebrew/bin/samtools /usr/local/bin/samtools; do
+    if [[ -x "${cand}" ]]; then
+        exec "${cand}" "$@"
+    fi
+done
+# Search PATH excluding self directory
+IFS=':' read -ra DIRS <<< "${PATH:-}"
+for d in "${DIRS[@]}"; do
+    [[ "${d}" == "${SELF_DIR}" ]] && continue
+    if [[ -x "${d}/samtools" ]]; then
+        exec "${d}/samtools" "$@"
+    fi
+done
+echo "[OSH-WGS] ERROR: samtools not found. Install via Homebrew: brew install samtools" >&2
+exit 1

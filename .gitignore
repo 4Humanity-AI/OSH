@@ -1,0 +1,16 @@
+# License keys and local runtime state (never commit)
+*.lic
+*.state
+*.tok
+*.rec
+*.tombstone
+*.sealed_prev_*
+*.env
+.osh_runtime/
+
+# Packaged release archives (uploaded via GitHub Releases)
+release-assets/
+
+# OS metadata
+.DS_Store
+Thumbs.db
