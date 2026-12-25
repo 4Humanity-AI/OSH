@@ -13,6 +13,7 @@ This document maps the distributed binaries in this repository to the historical
 | `bin/osh-vault/windows-x86_64/` | `osh-vault.exe` | `v0.16.0` | Windows `x86_64` · CPU | `a69ce287b3402dad737362264c522c1a6c1d64598a2ab70abee7962fa74fc5ba` |
 | `bin/osh-vault/linux-x86_64/` | `osh-vault` | `v0.16.0` | Linux `x86_64` · CPU (`glibc >= 2.34`) | `1792d15dfcd861a14cfacbf892f41fae92b7ca1fa9f41747ccdd24e0c6977233` |
 | `bin/osh-vault/linux-aarch64/` | `osh-vault` | `v0.16.0` | Linux `aarch64` · CPU (`glibc >= 2.34`) | `93033a845bc93ce5dab4788f7aa853c86d22354e4f8c655dc9bee6db0e329565` |
+| `bin/osh-vault/linux-aarch64-ascend910b/` | `osh-vault` | `v0.16.0` | Linux `aarch64` · **NPU + CPU** (Ascend 910B2 CANN 8.3+, `glibc >= 2.34`) | `1bd79792c9725d629b71727c56ca6391403e455c33f63d729786544b9389e12d` |
 | `bin/osh-vault/macos-arm64/` | `osh-vault` | `v0.16.0` | macOS `arm64` (M1–M5) · CPU (ad-hoc signed) | `19f634fb241049052c12eca5cd70d9befa8b3fc7e0a15a80d78cad116cc5ccdd` |
 | `bin/osh-wgs/linux-x86_64/` | `osh-wgs` | `v1.7.4` | Linux `x86_64` · CPU (`glibc >= 2.34`) | `7befe4a8f1f59323adb71aec3179165e7ac9ab7b44eae0b0d9558117fce82f78` |
 | `bin/osh-wgs/linux-aarch64/` | `osh-wgs` | `v1.7.4` | Linux `aarch64` · CPU (`glibc >= 2.34`, static `musl` core) | `ef4b197e87646528511f0bfb21bd091562fb346e9efd70ee8e9b81cd6e11b051` |

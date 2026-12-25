@@ -15,6 +15,7 @@
 | `bin/osh-vault/windows-x86_64/` | Windows `x86_64` | Available |
 | `bin/osh-vault/linux-x86_64/` | Linux `x86_64` (`amd64`, `glibc >= 2.34`) | Available |
 | `bin/osh-vault/linux-aarch64/` | Linux `aarch64` (`arm64`) | Available |
+| `bin/osh-vault/linux-aarch64-ascend910b/` | Linux `aarch64` · Ascend 910B2 NPU + CPU (CANN 8.3+) | Available |
 | `bin/osh-vault/macos-arm64/` | macOS `arm64` (Apple Silicon M1–M5) | Available |
 
 ---
@@ -68,7 +69,7 @@ For read-only containers (`:ro` mounts), set `OSH_RUNTIME_DIR=/tmp/osh_rt` (othe
 | Command Group | Active License | Expired / Quota-Exhausted License |
 | --- | --- | --- |
 | `--help`, `-h`, `--help-json`, `license-status`, `license-hwfp` | Free (0 runs) | Free (0 runs) |
-| **`decompress`, `stats`, `scrub`** | **Free (0 runs)** | **Permanently allowed (0 runs)** |
+| **`decompress`, `stats`, `scrub`, `neuro-reconstruct`, `neuro-npu decode` / `selftest`** | **Free (0 runs)** | **Permanently allowed (0 runs)** |
 | `compress`, `transcode`, `index-ref`, `query`, `lifecycle`, `neuro-extract`, `neuro-reconstruct` | Consumes 1 run | Blocked until renewed |
 
 > Permanent recovery still requires a valid dual-signed `osh-vault.lic` (matching hardware binding if bound) and an unsealed, untampered installation.

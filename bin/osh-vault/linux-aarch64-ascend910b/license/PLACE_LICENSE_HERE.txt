@@ -1,0 +1,21 @@
+OSH-Vault License Key Directory
+================================
+
+No license key (.lic) is included in this public repository or release archive.
+
+How to activate OSH-Vault v0.16.0 (Linux aarch64 / ARM64):
+1. From the package root directory, run:
+       chmod +x osh-vault
+       ./osh-vault license-hwfp
+2. Email osh@4humanity.ai with:
+   - Your full name and organization / university
+   - Intended non-commercial, academic, student, or evaluation use
+   - Target package: OSH-Vault v0.16.0 (Linux aarch64)
+   - The 64-character hardware fingerprint printed above
+3. Save the issued license file to:
+       license/osh-vault.lic
+4. Verify activation (does not consume a run):
+       ./osh-vault license-status
+
+For commercial, clinical, diagnostic, or enterprise licensing, contact osh@4humanity.ai.
+Do not edit, rename, share, or commit .lic files to version control.

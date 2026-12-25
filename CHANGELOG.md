@@ -8,8 +8,9 @@ All notable updates to the **4Humanity.ai OSH Omics Suite** binary distribution 
 
 ### Distributed Packages
 
-- **`OSH-Vault v0.16.0`** (`Windows x86_64`, `Linux x86_64`, `Linux aarch64`, `macOS arm64` Apple Silicon M1–M5)
+- **`OSH-Vault v0.16.0`** (`Windows x86_64`, `Linux x86_64`, `Linux aarch64`, `Linux aarch64 Ascend 910B2 NPU+CPU`, `macOS arm64` Apple Silicon M1–M5)
   - Unified `v0.16.0` package and CLI identity with `4Humanity.ai` branding (`https://4humanity.ai/OSH/`, `osh@4humanity.ai`).
+  - Added encrypted Ascend 910B2 CANN + ARM NEON neural quality coprocessor package (`bin/osh-vault/linux-aarch64-ascend910b/`) via `osh-vault neuro-npu <selftest|encode|decode>`.
   - Supports read-only container mounts (`:ro`) via `OSH_RUNTIME_DIR` with automatic writable fallback.
   - Supports passive `strace -f -e trace=network` syscall auditing during offline evaluation.
   - **Permanent archive recovery:** `decompress`, `stats`, and `scrub` remain permanently permitted with zero quota consumed using a valid signed `.lic`, even after expiration or run-quota exhaustion (see `LICENSE §2(g)`).
@@ -31,5 +32,5 @@ All notable updates to the **4Humanity.ai OSH Omics Suite** binary distribution 
 ### Known Limitations
 
 - No `.lic` keys are bundled; request via `osh@4humanity.ai`.
-- This evaluation release ships **CPU backends only** (CUDA and Apple Metal packages are separate future releases).
+- This evaluation release ships CPU backends for all platforms plus the **Ascend 910B2 NPU+CPU** backend for `OSH-Vault v0.16.0` (CUDA and Apple Metal packages are separate future releases).
 - Historical Atlas `OSH-Vault` highlights reflect `v0.16.1`, one minor revision ahead of distributed `v0.16.0`.
