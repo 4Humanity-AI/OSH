@@ -55,16 +55,18 @@ No source code and no `.lic` license keys are included in this repository. Each 
 
 | Distribution | Version | Platform / Arch | Backend | Binary SHA-256 (first 16 hex) | Reproducible with This Release |
 | --- | --- | --- | --- | --- | --- |
-| [`bin/osh-vault/windows-x86_64/`](bin/osh-vault/windows-x86_64/) | `v0.16.0` | Windows `x86_64` | CPU | `a69ce287b3402dad` | `OSH-Vault v0.16.0` lossless FASTQ/BAM/generic archiving & roundtrip verification |
-| [`bin/osh-vault/linux-x86_64/`](bin/osh-vault/linux-x86_64/) | `v0.16.0` | Linux `x86_64` (`glibc >= 2.34`) | CPU | `1792d15dfcd861a1` | `OSH-Vault v0.16.0` lossless FASTQ/BAM/generic archiving & offline container runs |
-| [`bin/osh-vault/linux-aarch64/`](bin/osh-vault/linux-aarch64/) | `v0.16.0` | Linux `aarch64` (`arm64`) | CPU | `93033a845bc93ce5` | `OSH-Vault v0.16.0` lossless FASTQ/BAM/generic archiving & offline container runs |
-| [`bin/osh-vault/linux-aarch64-ascend910b/`](bin/osh-vault/linux-aarch64-ascend910b/) | `v0.16.0` | Linux `aarch64` (`glibc >= 2.34`) | **NPU + CPU** (Ascend 910B2) | `1bd79792c9725d62` | `OSH-Vault v0.16.0` CPU + encrypted Ascend 910B2 CANN/NEON neural coprocessor (`neuro-npu`) |
-| [`bin/osh-vault/macos-arm64/`](bin/osh-vault/macos-arm64/) | `v0.16.0` | macOS `arm64` (M1–M5) | CPU | `19f634fb24104905` | `OSH-Vault v0.16.0` lossless FASTQ/BAM/generic archiving on Apple Silicon |
-| [`bin/osh-wgs/linux-x86_64/`](bin/osh-wgs/linux-x86_64/) | `v1.7.4` | Linux `x86_64` (`glibc >= 2.34`)* | CPU | `7befe4a8f1f59323` | `OSH-WGS v1.7.4` CPU pipeline (bundles `v41` default & `v26` fast CPU callers) |
-| [`bin/osh-wgs/linux-aarch64/`](bin/osh-wgs/linux-aarch64/) | `v1.7.4` | Linux `aarch64` (`arm64`, static `musl` core) | CPU | `ef4b197e87646528` | `OSH-WGS v1.7.4` CPU pipeline (bundles `v41` default & `v26` fast CPU callers) |
-| [`bin/osh-wgs/macos-arm64/`](bin/osh-wgs/macos-arm64/) | `v1.7.4` | macOS `arm64` (M1–M5) | CPU | `c82e236e046bc94b` | `OSH-WGS v1.7.4` CPU pipeline on Apple Silicon (bundles `v41` default & `v26` fast CPU callers; requires Homebrew `samtools`) |
+| [`bin/osh-vault/windows-x86_64/`](bin/osh-vault/windows-x86_64/) | `v0.16.0` | Windows `x86_64` | CPU | `f171a2579f4cd7db` | `OSH-Vault v0.16.0` lossless FASTQ/BAM/generic archiving & roundtrip verification |
+| [`bin/osh-vault/linux-x86_64/`](bin/osh-vault/linux-x86_64/) | `v0.16.0` | Linux `x86_64` (`glibc >= 2.34`) | CPU | `7bbb40d0dc55c14e` | `OSH-Vault v0.16.0` lossless FASTQ/BAM/generic archiving & offline container runs |
+| [`bin/osh-vault/linux-aarch64/`](bin/osh-vault/linux-aarch64/) | `v0.16.0` | Linux `aarch64` (`arm64`) | CPU | `4c353d628ef43f4b` | `OSH-Vault v0.16.0` lossless FASTQ/BAM/generic archiving & offline container runs |
+| [`bin/osh-vault/linux-aarch64-ascend910b/`](bin/osh-vault/linux-aarch64-ascend910b/) | `v0.16.0` | Linux `aarch64` (`glibc >= 2.34`) | **NPU + CPU** (Ascend 910B2) | `4c353d628ef43f4b` | `OSH-Vault v0.16.0` CPU + encrypted Ascend 910B2 CANN/NEON neural coprocessor (`neuro-npu`) |
+| [`bin/osh-vault/macos-arm64/`](bin/osh-vault/macos-arm64/) | `v0.16.0` | macOS `arm64` (M1–M5) | CPU | `e9ef231476d7fda0` | `OSH-Vault v0.16.0` lossless FASTQ/BAM/generic archiving on Apple Silicon |
+| [`bin/osh-wgs/linux-x86_64/`](bin/osh-wgs/linux-x86_64/) | `v1.7.4` | Linux `x86_64` (`glibc >= 2.34`)* | CPU | `d318794289f7b40d` | `OSH-WGS v1.7.4` CPU pipeline (bundles `v41` default & `v26` fast CPU callers) |
+| [`bin/osh-wgs/linux-aarch64/`](bin/osh-wgs/linux-aarch64/) | `v1.7.4` | Linux `aarch64` (`arm64`, static `musl` core) | CPU | `2db42f44d3954fb5` | `OSH-WGS v1.7.4` CPU pipeline (bundles `v41` default & `v26` fast CPU callers) |
+| [`bin/osh-wgs/macos-arm64/`](bin/osh-wgs/macos-arm64/) | `v1.7.4` | macOS `arm64` (M1–M5) | CPU | `ed2201870a5b7e20` | `OSH-WGS v1.7.4` CPU pipeline on Apple Silicon (bundles `v41` default & `v26` fast CPU callers; requires Homebrew `samtools`) |
 | Separate GPU package (planned) | Roadmap | Linux `x86_64` / `aarch64` (NVIDIA GB10+) | CUDA | — | Outside this CPU release (needed for CUDA `353.95 s` benchmark) |
 | Separate GPU package (roadmap) | Roadmap | macOS `arm64` (Apple Silicon M-Series) | Metal | — | Roadmap (outside this CPU release) |
+
+*\*`bin/osh-vault/linux-aarch64/` and `bin/osh-vault/linux-aarch64-ascend910b/` share the identical hardened thin launcher (`4c353d628ef43f4b`); the `ascend910b` package additionally bundles the encrypted Ascend 910B2 coprocessor `assets/osh-neuroq-v4-npu.oshpak` (`9dfd4eac773892e5`).*  
 
 *\*Windows users can run `OSH-WGS v1.7.4` (`linux-x86_64`) via WSL2. Full SHA-256 hashes are recorded in [`BENCHMARKS.md`](BENCHMARKS.md) and each package's `MANIFEST.sha256`.*  
 *The GRCh38 reference directory (`ref/`, ~20.2 GB) is not bundled; mount via `ln -s /path/to/ref ./ref` or `--ref-dir /path/to/ref`. Third-party licenses (`SAMtools` / `HTSlib`, including the Modified 3-Clause BSD notice for `cram/`) are shipped in [`third_party_licenses/`](third_party_licenses/) and inside each `OSH-WGS` Linux package — see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).*
