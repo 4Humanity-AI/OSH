@@ -1,0 +1,17 @@
+* text=auto
+*.md text eol=lf
+LICENSE text eol=lf
+MANIFEST.sha256 text eol=lf
+*.txt text eol=lf
+*.bed text eol=lf
+*.sh text eol=lf
+*.svg text eol=lf
+*.asc text eol=lf
+bin/osh-wgs/*/bin_pub/samtools text eol=lf
+*.exe binary
+*.oshpak binary
+*.bin binary
+*.so* binary
+bin/osh-vault/linux-*/osh-vault binary
+bin/osh-vault/macos-*/osh-vault binary
+bin/osh-wgs/*/osh-wgs binary

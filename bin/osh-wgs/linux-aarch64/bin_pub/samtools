@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PKG_DIR="$(cd "${SELF_DIR}/.." && pwd)"
+export LD_LIBRARY_PATH="${PKG_DIR}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+if [[ -x "${PKG_DIR}/lib/samtools.bin" ]]; then
+    exec "${PKG_DIR}/lib/samtools.bin" "$@"
+elif command -v /usr/bin/samtools >/dev/null 2>&1; then
+    exec /usr/bin/samtools "$@"
+else
+    echo "[OSH-WGS] ERROR: bundled lib/samtools.bin not found and no system samtools installed" >&2
+    exit 1
+fi
