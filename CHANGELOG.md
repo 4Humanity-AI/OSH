@@ -4,6 +4,17 @@ All notable updates to the **4Humanity.ai OSH Omics Suite** binary distribution 
 
 ---
 
+## 2026-12-29 — OSH-Vault v0.17.6 (GitHub Releases Distribution)
+
+- **GitHub Releases-only distribution:** New `OSH-Vault v0.17.6` archives (`windows-x86_64`, `linux-x86_64`, `linux-aarch64`, `linux-aarch64-ascend910b`) are published via **[GitHub Releases (`v0.17.6`)](https://github.com/4Humanity-AI/OSH/releases/tag/v0.17.6)** rather than committed under `bin/`. Previous `v0.16.0` and `OSH-WGS v1.7.4` packages remain in `bin/`. *macOS `arm64` `v0.17.6` is deferred.*
+- **Email-bound activation (`0` quota consumed):** Added `osh-vault activate --email <registered-email>` across both offline (`SignedOffline`, cryptographic key binding) and direct HTTPS (`OnlineCloud` / `Hybrid`, end-to-end encrypted `/v1/x` with built-in `rustls` TLS on all platforms including Windows). `license-status` displays masked activation emails.
+- **New `v0.17.6` CLI capabilities:** Added `advise`, `consume-audit`, `hot-stream`, and `--help-json`.
+- **Ascend 910B2 NPU module refreshed:** Rekeyed `assets/osh-neuroq-v4-npu.oshpak` for `OSH-VAULT-0.17.6` inside the `linux-aarch64-ascend910b` archive.
+- **Permanent post-expiry recovery:** `decompress`, `stats`, `scrub`, `advise`, `consume-audit`, and `neuro-reconstruct` remain permanently available (`0` quota consumed) with an activated valid signed license.
+- **Detached GPG signatures & clean Windows install guidance:** All release archives, `MANIFEST.sha256` manifests, and `SHA256SUMS.txt` carry detached `.asc` signatures (`FA5C BC32 8A51 9DDD 91A8 399A 21A4 F7CD 790E 8686`). Updated `README-QUICKSTART.txt` to advise Windows users to place `osh-vault.lic` outside the package root and configure `OSH_VAULT_LICENSE` or `--license` to avoid NTFS case collision with the root `LICENSE` file.
+
+---
+
 ## 2026-12 — Hardened Runtime Replacement (All 8 Packages: Windows, Linux `x86_64`/`aarch64`, Ascend 910B2, `macOS arm64`)
 
 - **Thin launcher + encrypted core engine (`OSH-Vault v0.16.0`):** Split `osh-vault` into a compact thin launcher (`1.67 MB` Windows / `2.67 MB` `macOS arm64` / `2.95 MB` Linux `aarch64` / `3.49 MB` Linux `x86_64`) plus an encrypted native core engine (`assets/osh-vault-core.oshpak`), removing all plaintext archival engine code from the launcher binary.

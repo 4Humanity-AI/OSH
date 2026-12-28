@@ -1,22 +1,26 @@
-# OSH-Vault v0.16.0 User Guide
+# OSH-Vault User Guide (`v0.17.6` & `v0.16.0`)
 
-`osh-vault` (`osh-vault.exe` on Windows) is the protected binary distribution of **4Humanity.ai OSH (Open Science for Humanity) — OSH-Vault v0.16.0**, a lossless and controllable archival engine for genomic data (`FASTQ`, `FASTQ.gz`, `SAM`, `BAM`, `FASTA`, `VCF`) and general-purpose files and directories.
+`osh-vault` (`osh-vault.exe` on Windows) is the protected binary distribution of **4Humanity.ai OSH (Open Science for Humanity) — OSH-Vault** (`v0.17.6` latest via GitHub Releases; `v0.16.0` retained in `bin/`), a lossless and controllable archival engine for genomic data (`FASTQ`, `FASTQ.gz`, `SAM`, `BAM`, `FASTA`, `VCF`) and general-purpose files and directories.
 
 > **Proprietary Evaluation Software — Research Use Only.** Commercial and clinical/diagnostic uses are excluded. Independent benchmarking & publication of findings (including negative results) are explicitly permitted under [LICENSE §2(e)](../LICENSE).  
-> **License required:** Review [PRIVACY.md](../PRIVACY.md), then email **`osh@4humanity.ai`** to obtain `license/osh-vault.lic`.  
-> **Permanent archive recovery:** With a valid signed `osh-vault.lic` (even after expiry or quota exhaustion), `decompress`, `stats`, and `scrub` remain **permanently available with zero quota consumed** ([LICENSE §2(g)](../LICENSE)). Always retain independent backups for critical datasets.
+> **License required:** Review [PRIVACY.md](../PRIVACY.md), then email **`osh@4humanity.ai`** to obtain `osh-vault.lic`.  
+> **Permanent archive recovery:** With an activated valid signed `osh-vault.lic` (even after expiry or quota exhaustion), `decompress`, `stats`, `scrub`, `advise`, `consume-audit`, and `neuro-reconstruct` remain **permanently available with zero quota consumed** ([LICENSE §2(g)](../LICENSE)). Always retain independent backups for critical datasets.
 
 ---
 
 ## 1. Supported Platforms
 
-| Package Directory | Platform | Status |
-| --- | --- | --- |
-| `bin/osh-vault/windows-x86_64/` | Windows `x86_64` | Available |
-| `bin/osh-vault/linux-x86_64/` | Linux `x86_64` (`amd64`, `glibc >= 2.34`) | Available |
-| `bin/osh-vault/linux-aarch64/` | Linux `aarch64` (`arm64`) | Available |
-| `bin/osh-vault/linux-aarch64-ascend910b/` | Linux `aarch64` · Ascend 910B2 NPU + CPU (CANN 8.3+) | Available |
-| `bin/osh-vault/macos-arm64/` | macOS `arm64` (Apple Silicon M1–M5) | Available |
+| Package | Version | Platform | Status |
+| --- | --- | --- | --- |
+| `osh-vault-v0.17.6-windows-x86_64.zip` (GitHub Releases) | `v0.17.6` | Windows `x86_64` | Latest |
+| `osh-vault-v0.17.6-linux-x86_64.tar.gz` (GitHub Releases) | `v0.17.6` | Linux `x86_64` (`amd64`, `glibc >= 2.34`) | Latest |
+| `osh-vault-v0.17.6-linux-aarch64.tar.gz` (GitHub Releases) | `v0.17.6` | Linux `aarch64` (`arm64`) | Latest |
+| `osh-vault-v0.17.6-linux-aarch64-ascend910b.tar.gz` (GitHub Releases) | `v0.17.6` | Linux `aarch64` · Ascend 910B2 NPU + CPU (CANN 8.3+) | Latest |
+| `bin/osh-vault/windows-x86_64/` | `v0.16.0` | Windows `x86_64` | Previous |
+| `bin/osh-vault/linux-x86_64/` | `v0.16.0` | Linux `x86_64` (`amd64`, `glibc >= 2.34`) | Previous |
+| `bin/osh-vault/linux-aarch64/` | `v0.16.0` | Linux `aarch64` (`arm64`) | Previous |
+| `bin/osh-vault/linux-aarch64-ascend910b/` | `v0.16.0` | Linux `aarch64` · Ascend 910B2 NPU + CPU (CANN 8.3+) | Previous |
+| `bin/osh-vault/macos-arm64/` | `v0.16.0` | macOS `arm64` (Apple Silicon M1–M5) | Previous (`v0.17.6` deferred) |
 
 ---
 
@@ -57,22 +61,34 @@ For read-only containers (`:ro` mounts), set `OSH_RUNTIME_DIR=/tmp/osh_rt` (othe
 
 1. Export your hardware fingerprint (works without a license):
    ```bash
-   ./osh-vault license-hwfp
+   ./osh-vault license-hwfp    # Windows: .\osh-vault.exe license-hwfp
    ```
-2. Send your affiliation, intended non-commercial/academic/evaluation use, target package (`OSH-Vault v0.16.0` + platform), and the 64-character fingerprint to **`osh@4humanity.ai`**.
-3. Save the received file to `license/osh-vault.lic`.
-4. Confirm status:
+2. Send your applicant email address, affiliation, intended non-commercial/academic/evaluation use, target package (`OSH-Vault v0.17.6` + platform), and the 64-character fingerprint to **`osh@4humanity.ai`**.
+3. Save the received `osh-vault.lic`:
+   - **Linux:** `mkdir -p ./license && mv osh-vault.lic ./license/osh-vault.lic` (or `export OSH_VAULT_LICENSE=/path/to/osh-vault.lic`).
+   - **Windows (important):** because the package root already contains `LICENSE` and Windows NTFS is case-insensitive, do **not** create a `license\` folder inside the package root. Place it elsewhere and set `OSH_VAULT_LICENSE` (or pass `--license <path>`):
+     ```powershell
+     mkdir "$env:USERPROFILE\.osh" -Force
+     Move-Item osh-vault.lic "$env:USERPROFILE\.osh\osh-vault.lic"
+     $env:OSH_VAULT_LICENSE = "$env:USERPROFILE\.osh\osh-vault.lic"
+     ```
+4. **Activate with your registered applicant email (`v0.17.6+`, 0 quota consumed):**
    ```bash
-   ./osh-vault license-status
+   ./osh-vault activate --email you@institution.edu    # Windows: .\osh-vault.exe activate --email you@institution.edu
+   ```
+   Supports offline (`SignedOffline`, air-gapped cryptographic key binding), direct HTTPS (`OnlineCloud` / `Hybrid`, end-to-end encrypted `/v1/x` using built-in `rustls` TLS — no SSH tunnel required), and `HardwareDongle` modes as specified in the issued `.lic`.
+5. Confirm status (0 quota consumed):
+   ```bash
+   ./osh-vault license-status    # Windows: .\osh-vault.exe license-status
    ```
 
 ### Quota Accounting & Permanent Post-Expiry Recovery
 
 | Command Group | Active License | Expired / Quota-Exhausted License |
 | --- | --- | --- |
-| `--help`, `-h`, `--help-json`, `license-status`, `license-hwfp` | Free (0 runs) | Free (0 runs) |
-| **`decompress`, `stats`, `scrub`, `neuro-reconstruct`, `neuro-npu decode` / `selftest`** | **Free (0 runs)** | **Permanently allowed (0 runs)** |
-| `compress`, `transcode`, `index-ref`, `query`, `lifecycle`, `neuro-extract`, `neuro-reconstruct` | Consumes 1 run | Blocked until renewed |
+| `--help`, `-h`, `--help-json`, `activate`, `license-status`, `license-hwfp` | Free (0 runs) | Free (0 runs) |
+| **`decompress`, `stats`, `scrub`, `advise`, `consume-audit`, `neuro-reconstruct`, `neuro-npu decode` / `selftest`** | **Free (0 runs)** | **Permanently allowed (0 runs)** |
+| `compress`, `hot-stream`, `transcode`, `index-ref`, `query`, `lifecycle`, `neuro-extract` | Consumes 1 run | Blocked until renewed |
 
 > Permanent recovery still requires a valid dual-signed `osh-vault.lic` (matching hardware binding if bound) and an unsealed, untampered installation.
 
@@ -81,6 +97,12 @@ For read-only containers (`:ro` mounts), set `OSH_RUNTIME_DIR=/tmp/osh_rt` (othe
 ## 4. Command Reference
 
 ```bash
+# v0.17.6 advisory, consumption audit & streaming helpers
+./osh-vault --help-json
+./osh-vault advise -i reads_R1.fq.gz -I reads_R2.fq.gz --json
+./osh-vault consume-audit --mode fastq -i reads_R1.fq.gz --json
+./osh-vault hot-stream --help
+
 # Reference-free lossless FASTQ compression & decompression (hot/warm/cool/glacier)
 ./osh-vault compress -i reads_R1.fq.gz -I reads_R2.fq.gz -o sample.oshv --profile cool -t 8 --json
 ./osh-vault decompress -i sample.oshv -o out_R1.fq -O out_R2.fq -t 8

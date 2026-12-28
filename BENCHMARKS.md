@@ -6,7 +6,22 @@ This document maps the distributed binaries in this repository to the historical
 
 ---
 
-## 1. Distributed Binary Inventory (This Release)
+## 1. Distributed Binary Inventory
+
+### OSH-Vault v0.17.6 (GitHub Releases)
+
+Published exclusively as signed release archives at **[GitHub Releases (`v0.17.6`)](https://github.com/4Humanity-AI/OSH/releases/tag/v0.17.6)** (not committed under `bin/`). *macOS `arm64` `v0.17.6` is deferred.*
+
+| Release Archive | Size (bytes) | Archive SHA-256 | Runner Binary | Runner SHA-256 |
+| --- | ---: | --- | --- | --- |
+| `osh-vault-v0.17.6-windows-x86_64.zip` | `9,461,831` | `4593288fda0f4443d62eedb7199f2f8bc1a321061edc2ed1648957c54024c8a4` | `osh-vault.exe` | `c1a95aa9e0b0940d9aaf796ccba37df497629efe3f65c067915531f6b3458dcd` |
+| `osh-vault-v0.17.6-linux-x86_64.tar.gz` | `8,583,062` | `4f7f98958cc71a7f6d4f154eed95ac310259a2f2489587f2ca7d2be662035d85` | `osh-vault` | `5fb3f06ac825a671ea657972bf8b2af8ba943474c6990c4f8b1e09721334969a` |
+| `osh-vault-v0.17.6-linux-aarch64.tar.gz` | `7,462,651` | `3d7558b0add733455137734f84bc0921dfec880d229a9987a4eb15caa09d5495` | `osh-vault` | `0b4ec451f18d3b447dae121f0369e0e09c06585976f2ab19bca33d97a245a5eb` |
+| `osh-vault-v0.17.6-linux-aarch64-ascend910b.tar.gz` | `7,588,120` | `ad4d11697b2e05ba581cc688c3d63c9af5a6656a26dccb96a7794606a01b0cd1` | `osh-vault` | `0b4ec451f18d3b447dae121f0369e0e09c06585976f2ab19bca33d97a245a5eb` |
+
+The `linux-aarch64-ascend910b` archive additionally includes the encrypted Ascend 910B2 coprocessor module `assets/osh-neuroq-v4-npu.oshpak` (`125,124` bytes, SHA-256 `50105753c8982b4ff62c0ae4301e96b5efb3170bac883e0173349a82c05e655f`).
+
+### Previous Inventory Retained in `bin/` (`OSH-Vault v0.16.0` & `OSH-WGS v1.7.4`)
 
 | Package Path | Binary | Version | Arch / Backend | Full SHA-256 |
 | --- | --- | --- | --- | --- |

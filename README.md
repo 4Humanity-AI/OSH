@@ -29,9 +29,9 @@
 
 ## Independent Evaluation Release
 
-The **OSH Omics Suite** provides prebuilt computational engines for whole-genome sequencing analysis (**`OSH-WGS v1.7.4`**) and lossless genomic data archiving (**`OSH-Vault v0.16.0`**). Researchers and engineers are invited to independently evaluate our published claims on their own infrastructure.
+The **OSH Omics Suite** provides prebuilt computational engines for whole-genome sequencing analysis (**`OSH-WGS v1.7.4`**) and lossless genomic data archiving (**`OSH-Vault v0.17.6`** latest via GitHub Releases; `v0.16.0` retained in `bin/`). Researchers and engineers are invited to independently evaluate our published claims on their own infrastructure.
 
-**Offline execution · Controlled licensing · Independent benchmarking**  
+**Offline & direct HTTPS activation · Controlled licensing · Independent benchmarking**  
 Free evaluation, academic, and student licenses are available upon approval from **[osh@4humanity.ai](mailto:osh@4humanity.ai)**. Core engines are proprietary (source code is not released). **Research and evaluation use only — clinical and diagnostic use is excluded.**
 
 > **Our Commitment to Independent Verification**  
@@ -45,13 +45,28 @@ Free evaluation, academic, and student licenses are available upon approval from
 | **OSH — Open Science for Humanity** | Open scientific evaluation & benchmarking infrastructure ([https://4humanity.ai/OSH/](https://4humanity.ai/OSH/)) |
 | **OSH Omics Suite** | Proprietary multi-omics binary software suite |
 | **OSH-WGS** | Whole-genome alignment, calling & evaluation engine (`v1.7.4`) |
-| **OSH-Vault** | Lossless & controllable genomic/general archival engine (`v0.16.0`) |
+| **OSH-Vault** | Lossless & controllable genomic/general archival engine (`v0.17.6` via GitHub Releases; `v0.16.0` in `bin/`) |
 
 ---
 
 ## Packages & Reproducibility Matrix
 
-No source code and no `.lic` license keys are included in this repository. Each package ships a `MANIFEST.sha256` checksum manifest; verify hashes before running.
+No source code and no `.lic` license keys are included in this repository. Each package ships a `MANIFEST.sha256` checksum manifest and detached GPG signature (`.asc`); verify hashes and signatures before running.
+
+### OSH-Vault v0.17.6 (Latest — GitHub Releases)
+
+Starting with **`v0.17.6`**, new `OSH-Vault` binary packages are published exclusively via **[GitHub Releases (`v0.17.6`)](https://github.com/4Humanity-AI/OSH/releases/tag/v0.17.6)** (not committed into `bin/`). *macOS `arm64` `v0.17.6` is deferred and not included in this release.*
+
+| Release Archive | Version | Platform / Arch | Backend | Runner SHA-256 (first 16 hex) | Archive SHA-256 (first 16 hex) |
+| --- | --- | --- | --- | --- | --- |
+| `osh-vault-v0.17.6-windows-x86_64.zip` | `v0.17.6` | Windows `x86_64` | CPU | `c1a95aa9e0b0940d` | `4593288fda0f4443` |
+| `osh-vault-v0.17.6-linux-x86_64.tar.gz` | `v0.17.6` | Linux `x86_64` (`glibc >= 2.34`) | CPU | `5fb3f06ac825a671` | `4f7f98958cc71a7f` |
+| `osh-vault-v0.17.6-linux-aarch64.tar.gz` | `v0.17.6` | Linux `aarch64` (`arm64`) | CPU | `0b4ec451f18d3b44` | `3d7558b0add73345` |
+| `osh-vault-v0.17.6-linux-aarch64-ascend910b.tar.gz` | `v0.17.6` | Linux `aarch64` (`glibc >= 2.34`) | **NPU + CPU** (Ascend 910B2) | `0b4ec451f18d3b44` | `ad4d11697b2e05ba` |
+
+*\*`linux-aarch64` and `linux-aarch64-ascend910b` share the identical hardened thin launcher (`0b4ec451f18d3b44`); the `ascend910b` archive additionally bundles the encrypted Ascend 910B2 coprocessor `assets/osh-neuroq-v4-npu.oshpak` (`50105753c8982b4f`). Full 64-hex hashes are listed in [`BENCHMARKS.md`](BENCHMARKS.md) and `SHA256SUMS.txt` on the release page.*
+
+### Previous Packages Retained in `bin/` (`OSH-Vault v0.16.0` & `OSH-WGS v1.7.4`)
 
 | Distribution | Version | Platform / Arch | Backend | Binary SHA-256 (first 16 hex) | Reproducible with This Release |
 | --- | --- | --- | --- | --- | --- |
@@ -115,8 +130,15 @@ No `.lic` license keys are distributed in this repository. Before running a mach
    Hardware Fingerprint (64-hex digest only — do NOT attach raw hardware logs):
    ```
    *Do **not** email patient data, private sequences, raw hardware inventories, or `.lic` files.*
-4. **Install the issued key** into `license/osh-vault.lic` or `license/osh-wgs.lic`.
-5. **Verify activation** (does not consume quota): `license-status` (`OSH-Vault`) or `status` (`OSH-WGS`).
+4. **Install the issued key** (`osh-vault.lic` / `osh-wgs.lic`):
+   - **Linux / macOS (`OSH-Vault`):** save to `license/osh-vault.lic` (or export `OSH_VAULT_LICENSE=/path/to/osh-vault.lic`).
+   - **Windows (`OSH-Vault`):** because the package root already contains `LICENSE` and NTFS is case-insensitive, store `osh-vault.lic` outside the package root (e.g. `$env:USERPROFILE\.osh\osh-vault.lic`) and set `$env:OSH_VAULT_LICENSE` or pass `--license <path>`.
+   - **`OSH-WGS`:** save to `license/osh-wgs.lic`.
+5. **Activate with your registered applicant email (`OSH-Vault v0.17.6+`, 0 quota consumed):**
+   - Supports offline (`SignedOffline`), direct HTTPS (`OnlineCloud` / `Hybrid`, end-to-end encrypted), and hardware-key (`HardwareDongle`) modes as issued in your `.lic`.
+   - Linux: `./osh-vault activate --email you@institution.edu`
+   - Windows: `.\osh-vault.exe activate --email you@institution.edu`
+6. **Verify status** (does not consume quota): `license-status` (`OSH-Vault`) or `status` (`OSH-WGS`).
 
 ### Licensing Tiers
 
@@ -151,16 +173,20 @@ Note the distinction between `--network=none` container isolation (blocks extern
 
 ## Quick Start
 
-### OSH-Vault (`v0.16.0`) — Full guide: [`docs/OSH-Vault.md`](docs/OSH-Vault.md)
+### OSH-Vault (`v0.17.6` via GitHub Releases / `v0.16.0` in `bin/`) — Full guide: [`docs/OSH-Vault.md`](docs/OSH-Vault.md)
 
 ```bash
-cd bin/osh-vault/linux-x86_64   # or linux-aarch64 / windows-x86_64 (use .\osh-vault.exe)
+# After extracting osh-vault-v0.17.6-<platform> (or inside bin/osh-vault/<platform>)
 chmod +x osh-vault && sha256sum -c MANIFEST.sha256
+gpg --verify MANIFEST.sha256.asc MANIFEST.sha256
 
+# Activate once with your registered email (v0.17.6+, 0 quota consumed)
+./osh-vault activate --email you@institution.edu
 ./osh-vault license-status
-./osh-vault compress -i reads_R1.fq.gz -I reads_R2.fq.gz -o sample.oshv --profile cool -t 8 --json
+./osh-vault advise     -i reads_R1.fq.gz -I reads_R2.fq.gz --json
+./osh-vault compress   -i reads_R1.fq.gz -I reads_R2.fq.gz -o sample.oshv --profile cool -t 8 --json
 ./osh-vault decompress -i sample.oshv -o out_R1.fq -O out_R2.fq -t 8
-./osh-vault stats -i sample.oshv --json
+./osh-vault stats      -i sample.oshv --json
 ```
 
 ### OSH-WGS (`v1.7.4`) — Full guide: [`docs/OSH-WGS.md`](docs/OSH-WGS.md)
