@@ -59,12 +59,12 @@ Starting with **`v0.17.6`**, new `OSH-Vault` binary packages are published exclu
 
 | Release Archive | Version | Platform / Arch | Backend | Runner SHA-256 (first 16 hex) | Archive SHA-256 (first 16 hex) |
 | --- | --- | --- | --- | --- | --- |
-| `osh-vault-v0.17.6-windows-x86_64.zip` | `v0.17.6` | Windows `x86_64` | CPU | `800531621e0dc7a7` | `6a02db8885036f05` |
-| `osh-vault-v0.17.6-linux-x86_64.tar.gz` | `v0.17.6` | Linux `x86_64` (`glibc >= 2.34`) | CPU | `3a05152dbaded608` | `790e84040fd091e7` |
-| `osh-vault-v0.17.6-linux-aarch64.tar.gz` | `v0.17.6` | Linux `aarch64` (`arm64`) | CPU | `663274551bd248a3` | `88f4c5d889a494f8` |
-| `osh-vault-v0.17.6-linux-aarch64-ascend910b.tar.gz` | `v0.17.6` | Linux `aarch64` (`glibc >= 2.34`) | **NPU + CPU** (Ascend 910B2) | `663274551bd248a3` | `775c808d09627c8a` |
+| `osh-vault-v0.17.6-windows-x86_64.zip` | `v0.17.6` | Windows `x86_64` | CPU | `b262bb230dd0fe79` | `045079d64663e377` |
+| `osh-vault-v0.17.6-linux-x86_64.tar.gz` | `v0.17.6` | Linux `x86_64` (`glibc >= 2.34`) | CPU | `68846a9e022cca88` | `156bb35d07298009` |
+| `osh-vault-v0.17.6-linux-aarch64.tar.gz` | `v0.17.6` | Linux `aarch64` (`arm64`) | CPU | `c9aeb0e468a47b9f` | `db05cc6f64c36d58` |
+| `osh-vault-v0.17.6-linux-aarch64-ascend910b.tar.gz` | `v0.17.6` | Linux `aarch64` (`glibc >= 2.34`) | **NPU + CPU** (Ascend 910B2) | `c9aeb0e468a47b9f` | `87d2ad89645540e9` |
 
-*\*`linux-aarch64` and `linux-aarch64-ascend910b` share the identical hardened thin launcher (`663274551bd248a3`); the `ascend910b` archive additionally bundles the encrypted Ascend 910B2 coprocessor `assets/osh-neuroq-v4-npu.oshpak` (`50105753c8982b4f`). Full 64-hex hashes are listed in [`BENCHMARKS.md`](BENCHMARKS.md) and `SHA256SUMS.txt` on the release page.*
+*\*`linux-aarch64` and `linux-aarch64-ascend910b` share the identical hardened thin launcher (`c9aeb0e468a47b9f`); the `ascend910b` archive additionally bundles the encrypted Ascend 910B2 coprocessor `assets/osh-neuroq-v4-npu.oshpak` (`5d69a52f7cc9e690`). Full 64-hex hashes are listed in [`BENCHMARKS.md`](BENCHMARKS.md) and `SHA256SUMS.txt` on the release page.*
 
 ### Previous Packages Retained in `bin/` (`OSH-Vault v0.16.0` & `OSH-WGS v1.7.4`)
 
