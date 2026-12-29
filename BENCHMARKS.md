@@ -14,10 +14,10 @@ Published exclusively as signed release archives at **[GitHub Releases (`v0.17.6
 
 | Release Archive | Size (bytes) | Archive SHA-256 | Runner Binary | Runner SHA-256 |
 | --- | ---: | --- | --- | --- |
-| `osh-vault-v0.17.6-windows-x86_64.zip` | `9,461,831` | `4593288fda0f4443d62eedb7199f2f8bc1a321061edc2ed1648957c54024c8a4` | `osh-vault.exe` | `c1a95aa9e0b0940d9aaf796ccba37df497629efe3f65c067915531f6b3458dcd` |
-| `osh-vault-v0.17.6-linux-x86_64.tar.gz` | `8,583,062` | `4f7f98958cc71a7f6d4f154eed95ac310259a2f2489587f2ca7d2be662035d85` | `osh-vault` | `5fb3f06ac825a671ea657972bf8b2af8ba943474c6990c4f8b1e09721334969a` |
-| `osh-vault-v0.17.6-linux-aarch64.tar.gz` | `7,462,651` | `3d7558b0add733455137734f84bc0921dfec880d229a9987a4eb15caa09d5495` | `osh-vault` | `0b4ec451f18d3b447dae121f0369e0e09c06585976f2ab19bca33d97a245a5eb` |
-| `osh-vault-v0.17.6-linux-aarch64-ascend910b.tar.gz` | `7,588,120` | `ad4d11697b2e05ba581cc688c3d63c9af5a6656a26dccb96a7794606a01b0cd1` | `osh-vault` | `0b4ec451f18d3b447dae121f0369e0e09c06585976f2ab19bca33d97a245a5eb` |
+| `osh-vault-v0.17.6-windows-x86_64.zip` | `9,464,212` | `6a02db8885036f05df079100889ded1774e02ce814427d5a9d45d67bc074e9cf` | `osh-vault.exe` | `800531621e0dc7a792203e1e62bff8a7543fd746baa28d65c2dc2bdd4f93c23a` |
+| `osh-vault-v0.17.6-linux-x86_64.tar.gz` | `8,585,478` | `790e84040fd091e7a1c40786ebd92cfd1dec8a1d5325f3ab61e3460a20e3f1fa` | `osh-vault` | `3a05152dbaded60830433d5e2f60ef764f4f0afbf970f6534d4bfbc90eaf09b2` |
+| `osh-vault-v0.17.6-linux-aarch64.tar.gz` | `7,465,761` | `88f4c5d889a494f8caaa96b0f7775f1e491bccbb3ba61b148c8c5ee4ef44fc6a` | `osh-vault` | `663274551bd248a35ef75b2bdd6e88a63b802ef3472ee8b840c147626ab5a998` |
+| `osh-vault-v0.17.6-linux-aarch64-ascend910b.tar.gz` | `7,591,369` | `775c808d09627c8aecf564cb11487521fd11e860db9945cd8f785bbad4534b10` | `osh-vault` | `663274551bd248a35ef75b2bdd6e88a63b802ef3472ee8b840c147626ab5a998` |
 
 The `linux-aarch64-ascend910b` archive additionally includes the encrypted Ascend 910B2 coprocessor module `assets/osh-neuroq-v4-npu.oshpak` (`125,124` bytes, SHA-256 `50105753c8982b4ff62c0ae4301e96b5efb3170bac883e0173349a82c05e655f`).
 
